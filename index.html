@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bravo! Piano Concert Congratulations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1021;
+      --bg2:#1b1e3c;
+      --accent:#ffd166;
+      --accent2:#7bdff2;
+      --pink:#ff6b9a;
+      --card:#11132aee;
+      --glow:#ffe7a3;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 70% -20%, #29306b55, transparent 70%),
+                  radial-gradient(900px 700px at 10% 120%, #5b2a7e33, transparent 70%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      color:#f7f7fb;
+      overflow-x:hidden;
+    }
+
+    .note{position:fixed; left:var(--x); top:110%; font-size:clamp(18px, 3vw, 34px); opacity:.18; filter: blur(.4px); animation: rise 12s linear infinite;}
+    .note:nth-child(3n){animation-duration:14s; opacity:.22}
+    .note:nth-child(5n){animation-duration:16s; opacity:.26}
+    @keyframes rise{ from{ transform: translateY(0) rotate(0deg)} to{ transform: translateY(-140vh) rotate(360deg)} }
+
+    .confetti{ pointer-events:none; position:fixed; inset:0; background-image: url('https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif'); background-size:cover; mix-blend-mode: screen; opacity:.15; filter: saturate(1.2) contrast(1.05); }
+
+    .wrap{ min-height:100%; display:grid; place-items:center; padding:32px; }
+
+    .card{
+      position:relative;
+      width:min(860px, 92vw);
+      background: linear-gradient(180deg, #121537dd, #0d0f28dd);
+      border:1px solid #2a2e69;
+      border-radius:28px;
+      box-shadow: 0 20px 60px #0008, inset 0 0 0 1px #ffffff08;
+      overflow:hidden;
+    }
+    .card::before{
+      content:""; position:absolute; inset:-30%; background: radial-gradient(700px 350px at 20% 0%, #ffffff25, transparent 70%);
+      mix-blend-mode:overlay; filter: blur(16px); opacity:.6; pointer-events:none;
+    }
+
+    header{padding:36px 28px 0; text-align:center}
+    .title{
+      font-family:'Playfair Display', serif;
+      font-size:clamp(36px, 6vw, 64px);
+      line-height:1.05; margin:0; letter-spacing:.4px;
+      background: linear-gradient(180deg, #fff, #ffe7b8 40%, #ffd166);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow: 0 8px 42px #ffd16622;
+      filter: drop-shadow(0 6px 24px #0006);
+    }
+    .subtitle{margin:10px auto 26px; max-width:58ch; color:#d6dcff; opacity:.9}
+
+    .hero-media{
+      position:relative; display:grid; place-items:center;
+      margin: 10px auto 4px; width:100%;
+    }
+    .piano-gif{
+      width:min(680px, 92%); aspect-ratio: 16/9; object-fit:cover; border-radius:22px; border:1px solid #304;
+      box-shadow: 0 10px 40px #0008, 0 0 0 1px #fff1 inset;
+    }
+
+    .glow-ring{
+      position:absolute; inset:auto; width:72%; height:22px; bottom:-10px; border-radius:50%;
+      background: radial-gradient(closest-side, #ffe9b3cc, transparent 70%);
+      filter: blur(10px); opacity:.5;
+    }
+
+    .message{ padding: 26px 28px 34px; text-align:center; }
+    .message p{ margin: 0 auto 14px; max-width:70ch; font-size:clamp(16px, 2.6vw, 19px); color:#eaefff; opacity:.95 }
+
+    .badge{
+      display:inline-flex; align-items:center; gap:10px; margin-top:8px;
+      padding:10px 16px; border-radius:999px; border:1px solid #2a2e69;
+      background: linear-gradient(180deg, #171a3d, #0e102a);
+      box-shadow: 0 6px 24px #0006; font-weight:600; letter-spacing:.3px; color:#ffe3a3;
+    }
+    .badge img{ width:28px; height:28px; object-fit:contain; border-radius:6px }
+
+    footer{ display:flex; justify-content:center; align-items:center; gap:14px; padding: 0 0 28px; }
+    .btn{
+      appearance:none; border:none; cursor:pointer; padding:12px 18px; border-radius:14px; font-weight:600;
+      background: linear-gradient(180deg, #ffe39e, #ffce66);
+      color:#2a2240; box-shadow: 0 10px 24px #ffce6633, 0 0 0 1px #2a224022 inset;
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 28px #ffce6644 }
+    .btn:active{ transform: translateY(0) scale(.98) }
+
+    @media (max-width: 520px){ .subtitle{font-size:14px} .badge{font-size:14px} }
+  </style>
+</head>
+<body>
+  <div aria-hidden="true" class="note" style="--x:6%">♪</div>
+  <div aria-hidden="true" class="note" style="--x:18%">♩</div>
+  <div aria-hidden="true" class="note" style="--x:28%">♫</div>
+  <div aria-hidden="true" class="note" style="--x:40%">♬</div>
+  <div aria-hidden="true" class="note" style="--x:52%">♪</div>
+  <div aria-hidden="true" class="note" style="--x:66%">♩</div>
+  <div aria-hidden="true" class="note" style="--x:78%">♫</div>
+  <div aria-hidden="true" class="note" style="--x:88%">♬</div>
+
+  <div class="confetti" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" role="region" aria-label="Congratulations card">
+      <header>
+        <h1 class="title">Bravo on Your Piano Concert! 🎹✨</h1>
+        <p class="subtitle">Your performance was pure magic—poise, precision, and so much heart. You turned keys into poetry and the stage into a story. Congratulations!</p>
+      </header>
+
+      <div class="hero-media">
+        <img class="piano-gif" src="dog.gif" alt="Piano keys with celebratory sparkles" />
+        <div class="glow-ring" aria-hidden="true"></div>
+      </div>
+
+      <div class="message">
+        <p>From the opening note to the final chord, you held the room breathless. Your dedication, hours of practice, and musicality shone through every phrase.</p>
+        <p>May this be the first of many encores. Keep playing, keep dreaming, and keep moving hearts. 🌟</p>
+        <div class="badge" aria-label="Standing ovation badge">
+          <img src="dog.gif" alt="Dog congratulating and clapping" />
+          Standing Ovation—Well Deserved!
+        </div>
+      </div>
+
+      <footer>
+        <button class="btn" onclick="window.print()">Print This 🎉</button>
+        <a class="btn" href="#" onclick="navigator.clipboard.writeText(location.href); this.textContent='Link Copied! 🔗'; return false;">Share</a>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
